@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'">
+<title>PROPEL Cancer | 合并网页</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;color:#142b3c;margin:8vh auto;max-width:620px;padding:24px}
+h1{font-size:23px;border-bottom:1px solid #d9e2ea;padding-bottom:15px}
+input{font:inherit;max-width:100%}input::file-selector-button,a{color:white;background:#075fa3;cursor:pointer;border:0;border-radius:4px;font:inherit;padding:8px 16px;text-decoration:none;margin-right:12px}
+output{display:block;margin:14px 0;color:#12625c}
+</style>
+<h1>PROPEL Cancer · 生成单文件网页</h1>
+<p>选择修改后的 <code>src</code> 文件夹。文件仅在本机合并，不会上传。</p>
+<input type="file" id="files" webkitdirectory multiple aria-label="选择 src 文件夹">
+<output id="status"></output>
+<a hidden id="save" download="index.html">下载 index.html</a>
+<script src="build.js"></script></html>

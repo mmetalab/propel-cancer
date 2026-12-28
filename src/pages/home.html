@@ -1,0 +1,86 @@
+  <section class="pt-page" id="pt-home" aria-labelledby="pt-home-title" hidden>
+    <div class="pt-wrap">
+      <div class="pt-intro">
+        <div class="pt-intro-copy">
+          <div class="pt-eyebrow">UK Biobank Prospective Proteomics &middot; Population Drug Perturbation &middot; Target-Trial Evaluation</div>
+          <h1 id="pt-home-title">Prospective cancer proteomics and therapeutic discovery atlas</h1>
+          <p>PROPEL-Cancer links prediagnostic plasma protein signatures across 16 cancer types in 42,614 UK Biobank participants to population-based <i>in silico</i> drug perturbation, protein interaction pharmacology and active-comparator clinical evaluation.</p>
+        </div>
+        <div class="pt-actions"><a class="ov-link" href="#page=overview">Cancer overview <svg class="pt-icon"><use href="#i-arrow-right"/></svg></a>
+          <a class="pt-primary" href="#page=atlas"><svg aria-hidden="true" class="pt-icon"><use href="#i-network"/></svg> Open evidence atlas</a>
+        </div>
+      </div>
+      <div class="pt-metrics" aria-label="Study summary metrics">
+        <div><strong>42,614</strong><span>UK Biobank participants (6,342 incident cases)</span></div>
+        <div><strong>6,369</strong><span>Concordant protein&ndash;cancer associations (2,622 dual-FDR)</span></div>
+        <div><strong>1,385</strong><span>Externally or genetically supported associations</span></div>
+        <div><strong>2,358</strong><span>VAE perturbation &amp; network-supported records</span></div>
+        <div><strong>3,467</strong><span>Active-comparator contrasts (50 indication-adjusted chains)</span></div>
+      </div>
+      <div class="pt-catalog">
+        <div class="pt-tabs" role="tablist" aria-label="Browse the atlas">
+          <button role="tab" id="pt-tab-cancers" data-browse="cancers" aria-selected="true" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-disease"/></svg><span><b>16</b>Cancer types</span></button>
+          <button role="tab" id="pt-tab-proteins" data-browse="proteins" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-protein"/></svg><span><b>2,920</b>Plasma proteins</span></button>
+          <button role="tab" id="pt-tab-chains" data-browse="chains" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-chains"/></svg><span><b>52</b>Candidate chains</span></button>
+          <button role="tab" id="pt-tab-drugs" data-browse="drugs" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg><span><b>31</b>Candidate drugs</span></button>
+        </div>
+        <section id="pt-directory" role="tabpanel" aria-labelledby="pt-tab-cancers">
+          <div class="pt-directory-head">
+            <div class="pt-directory-title-group">
+              <h2 id="pt-directory-title">Cancer types</h2>
+              <div id="pt-chain-filters" class="pt-pills" hidden></div>
+            </div>
+            <label id="pt-filter-label" hidden><svg aria-hidden="true" class="pt-icon"><use href="#i-search"/></svg><input type="search" id="pt-filter" autocomplete="off"></label>
+          </div>
+          <div id="pt-entries"></div>
+          <div id="pt-pagination" hidden>
+            <span aria-live="polite" id="pt-range"></span>
+            <button id="pt-prev" title="Previous page" aria-label="Previous page"><svg aria-hidden="true" class="pt-icon"><use href="#i-prev"/></svg></button>
+            <button id="pt-next" title="Next page" aria-label="Next page"><svg aria-hidden="true" class="pt-icon"><use href="#i-next"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section id="pt-study" aria-labelledby="pt-overview-title">
+      <div class="pt-wrap">
+        <div class="pt-study-head">
+          <h2 id="pt-overview-title">Study design</h2>
+          <button type="button" id="pt-enlarge" aria-haspopup="dialog" aria-label="Enlarge study workflow" title="Enlarge study workflow"><svg aria-hidden="true" class="pt-icon"><use href="#i-expand"/></svg></button>
+          <a href="#page=about">Data sources &amp; methods</a>
+        </div>
+        <div class="pt-study-layout">
+          <button type="button" id="pt-figure" aria-haspopup="dialog" aria-label="Enlarge the study workflow" title="Enlarge study workflow">
+            <img id="pt-workflow" src="data:image/png;base64,{{base64:assets/study-design.png}}" width="2760" height="2183" alt="Study workflow from UK Biobank plasma proteomics through evidence prioritisation, population-based drug perturbation, protein networks and drug mapping to active-comparator analyses.">
+          </button>
+          <div class="pt-methods">
+            <section>
+              <h3>1. Prospective plasma proteomics &amp; cancer risk</h3>
+              <p>Multivariable Cox and logistic regression across 42,614 cancer-free UK Biobank participants (16 cancers; 6,342 incident cases) identified 6,369 concordant protein&ndash;cancer associations (nominal <i>P</i>&nbsp;&lt;&nbsp;0.05 in both models; 2,622 dual-FDR&nbsp;&lt;&nbsp;0.05). LightGBM models, reverse-time trajectories and accelerated failure-time (AFT) models characterized risk discrimination and diagnosis timing.</p>
+            </section>
+            <section>
+              <h3>2. External &amp; genetic evidence prioritization</h3>
+              <p>Integrating external patient plasma profiles from U-CAN and the Human Protein Atlas (HPA) Disease Blood Atlas with <i>cis</i>-pQTL Mendelian randomization and Bayesian colocalization in FinnGen R12 prioritized 1,385 supported protein&ndash;cancer associations.</p>
+            </section>
+            <section>
+              <h3>3. Population-based drug perturbation &amp; network mapping</h3>
+              <p>Cancer-specific variational autoencoders (VAEs) trained on participant-level medication records, chemical structures and plasma proteomes inferred human <i>in silico</i> drug&ndash;protein responses. Intersecting significant perturbations with STRING v12.0 interactions and curated target databases (Open Targets, ChEMBL, DrugBank and TTD) identified 2,358 jointly supported records.</p>
+            </section>
+            <section>
+              <h3>4. Target-trial active-comparator evaluation</h3>
+              <p>Across 3,467 active-comparator contrasts in UK Biobank follow-up (six-month lag, propensity-score overlap, stabilized IPTW with max weighted SMD&nbsp;&lt;&nbsp;0.10 and baseline indication adjustment), systematic evaluation prioritized 52 candidate cancer&ndash;protein&ndash;drug chains across 7 cancers (50 persisting after indication adjustment).</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <dialog id="pt-viewer" aria-labelledby="pt-viewer-heading">
+      <div class="pt-view-tools">
+        <h2 id="pt-viewer-heading">Study workflow</h2>
+        <button id="pt-zoom-out" title="Zoom out" aria-label="Zoom out"><svg aria-hidden="true" class="pt-icon"><use href="#i-minus"/></svg></button>
+        <button id="pt-zoom-in" title="Zoom in" aria-label="Zoom in"><svg aria-hidden="true" class="pt-icon"><use href="#i-plus"/></svg></button>
+        <button id="pt-fit" title="Fit to window" aria-label="Fit to window"><svg aria-hidden="true" class="pt-icon"><use href="#i-fit-view"/></svg></button>
+        <button id="pt-dismiss" title="Close" aria-label="Close" autofocus><svg aria-hidden="true" class="pt-icon"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="pt-viewport" tabindex="0" aria-label="Study workflow"></div>
+    </dialog>
+  </section>

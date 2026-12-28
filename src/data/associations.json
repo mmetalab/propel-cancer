@@ -1,0 +1,66 @@
+{
+  "Bladder cancer": {
+    "positive": 59,
+    "inverse": 22
+  },
+  "Breast cancer": {
+    "positive": 43,
+    "inverse": 185
+  },
+  "Colon cancer": {
+    "positive": 97,
+    "inverse": 33
+  },
+  "Endometrial cancer": {
+    "positive": 118,
+    "inverse": 107
+  },
+  "Gastric cancer": {
+    "positive": 206,
+    "inverse": 72
+  },
+  "Head and neck cancer": {
+    "positive": 280,
+    "inverse": 49
+  },
+  "Kidney cancer": {
+    "positive": 299,
+    "inverse": 73
+  },
+  "Leukaemia": {
+    "positive": 533,
+    "inverse": 119
+  },
+  "Liver cancer": {
+    "positive": 712,
+    "inverse": 133
+  },
+  "Lung cancer": {
+    "positive": 380,
+    "inverse": 175
+  },
+  "Lymphoma": {
+    "positive": 531,
+    "inverse": 55
+  },
+  "Multiple myeloma": {
+    "positive": 1177,
+    "inverse": 28
+  },
+  "Ovarian cancer": {
+    "positive": 171,
+    "inverse": 12
+  },
+  "Pancreatic cancer": {
+    "positive": 101,
+    "inverse": 44
+  },
+  "Prostate cancer": {
+    "positive": 32,
+    "inverse": 324
+  },
+  "Skin cancer": {
+    "positive": 156,
+    "inverse": 43
+  }
+}

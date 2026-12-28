@@ -1,0 +1,10 @@
+{
+  "name": "propel-cancer-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PROPEL-Cancer: Prospective cancer proteomics, population-based drug perturbation, and therapeutic discovery atlas",
+  "scripts": {
+    "build": "node build.js",
+    "build:standalone": "node build.js --standalone"
+  }
+}
