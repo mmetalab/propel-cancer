@@ -64,6 +64,6 @@ function boxes(sets,w=452,h=196){
  return svg(w,h,b,"CPTAC tissue protein abundance");
 }
 function events(r){
- const groups=[[r[0],r[10],r[11]],[r[1],r[12],r[13]]].filter(([,N,e])=>N>0&&Number.isFinite(e));
- return groups.length?'<div class="trial-counts"><span>Cancer events / participants</span><dl>'+groups.map(([n,N,e])=>'<div><dt>'+esc(n)+'</dt><dd>'+num(e)+' / '+num(N)+' ('+(100*e/N).toFixed(1)+'%)</dd></div>').join("")+'</dl></div>':""
+ const groups=[[r[0],r[10],r[11],r[15]],[r[1],r[12],r[13],r[16]]].filter(([,N,e])=>N>0&&Number.isFinite(e));
+ return groups.length?'<div class="trial-counts"><span>Cases / matches</span><dl>'+groups.map(([n,N,e,users])=>'<div><dt>'+esc(n)+'</dt><dd>'+num(e)+' / '+num(N)+' ('+num(users)+' users)</dd></div>').join("")+'</dl></div>':""
 }

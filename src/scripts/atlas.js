@@ -26,13 +26,19 @@ const drugClasses=new Map(Object.entries({
 const sourceLink=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
 const shortEv=ev=>!ev?"":ev.includes("Dual")?"Dual (plasma + genetic)":ev.includes("Genetic")?"Genetic (MR/coloc)":"External plasma";
 const routeTag=direct=>'<span class="pt-badge '+(direct?"direct":"ppi")+'">'+(direct?"Direct":"PPI")+'</span>';
+function targetCell(rows,isDirect,link){
+ return [true,false].map(direct=>{
+  const links=rows.filter(row=>isDirect(row)===direct).map(link);
+  return links.length?'<div class="chain-target-cell">'+routeTag(direct)+'<span>'+links.join(", ")+'</span></div>':"";
+ }).join("");
+}
 function profile(id,c){
  const g=symbol(id),k=id[0];if(k==="c")return "";
  if(k==="d"){
   const v=vis.compounds[g]||{},p=profiles.drugs[g]||{},links=[];
   if(/^CHEMBL\d+$/.test(v.chembl))links.push(sourceLink("https://www.ebi.ac.uk/chembl/explore/compound/"+v.chembl,v.chembl));
   if(/^DB\d+$/.test(v.drugbank))links.push(sourceLink("https://go.drugbank.com/drugs/"+v.drugbank,v.drugbank));
-  return '<section class="entity-profile drug-profile" aria-label="Drug profile"><div><p class="profile-name">'+esc(drugClasses.get(g)||p.name||g)+'</p><p class="profile-note">'+esc(p.note)+'</p><div class="profile-meta">'+links.join("")+'</div>'+
+  return '<section class="entity-profile drug-profile" aria-label="Drug profile"><div><p class="profile-name">'+esc(drugClasses.get(g)||p.category||p.name||g)+'</p><p class="profile-note">'+esc(p.note)+'</p><div class="profile-meta">'+links.join("")+'</div>'+
    (p.smiles?'<dl class="smiles"><dt>SMILES</dt><dd><code>'+esc(p.smiles)+'</code></dd></dl>':'')+'</div>'+
    (v.svg?'<img class="compound-drawing" alt="'+esc(g)+' molecular structure" src="'+esc(v.svg)+'">':'')+'</section>'
  }
@@ -82,21 +88,21 @@ function paired(id){if(!id||!["s","x","p"].includes(id[0]))return [];const resul
 function cover(){return atlasStart()}
 function tissue(c,g){const sets=vis.tissue[c]?.[g];return sets?.length?scientific("Tissue protein abundance",'<div class="evidence-plot" data-plot="tissue"></div>','<a target="_blank" rel="noopener" href="'+esc(sets[0].src)+'">CPTAC</a>'):""}
 function plasmaRows(c,g){const rows=[],a=aft[c]?.[g],co=db[c]?.cox[g];if(eligible(co))rows.push(["Cox HR",co,RED]);if(a?.[8]==="converged"&&eligible(a))rows.push(["AFT TR",a,BLUE]);return rows}
-const significantTrial=t=>eligible(t.slice(2,6))&&Number.isFinite(t[5])&&t[5]>=0&&t[5]<.05;
+const significantTrial=t=>eligible(t.slice(2,6))&&t[2]<1&&Number.isFinite(t[5])&&t[5]>=0&&t[5]<.05;
 function drawDrug(c,name){
  const list=(state.hub?cancers:[c]).flatMap(c=>(db[c]?.trials||[]).filter(t=>t[0]===name&&significantTrial(t)).map(t=>({c,t})))
   .sort((a,b)=>a.c.localeCompare(b.c)||a.t[1].localeCompare(b.t[1]));
  trialRows=list.map(x=>x.t);if(!list.length)return "";
- return '<div class="clinical-head">Active-comparator analyses <span>IPTW &middot; nominal P &lt; 0.05</span></div><div class="clinical-list" '+(list.length>1?'data-scroll tabindex="0" role="region" aria-label="Active-comparator analyses with nominal IPTW P below 0.05"':'')+'>'+list.map(({c,t:tr},i)=>'<section class="drug-result" data-cancer="'+esc(c)+'" data-comparator="'+esc(tr[1])+'" aria-label="'+esc(c+": "+name+" vs "+tr[1])+'">'+title(c+" · "+name+" vs "+tr[1])+'<div class="evidence-plot drug-forest" data-plot="drug" data-row="'+i+'"></div>'+events(tr)+'</section>').join("")+'</div>'
+ return '<div class="clinical-head">Active-comparator analyses <span>PSM &middot; nominal P &lt; 0.05</span></div><div class="clinical-list" '+(list.length>1?'data-scroll tabindex="0" role="region" aria-label="Active-comparator analyses with nominal PSM P below 0.05"':'')+'>'+list.map(({c,t:tr},i)=>'<section class="drug-result" data-cancer="'+esc(c)+'" data-comparator="'+esc(tr[1])+'" aria-label="'+esc(c+": "+name+" vs "+tr[1])+'">'+title(c+" · "+name+" vs "+tr[1])+'<div class="evidence-plot drug-forest" data-plot="drug" data-row="'+i+'"></div>'+events(tr)+'</section>').join("")+'</div>'
 }
 function diseaseResults(c,pool){
  if(!pool.length)return (extra.length?scientific("Proteins in the network",'<div class="dirlist">'+extra.map(e=>btn(e.b)).join("")+'</div>'):"")+rankedLinks(c);
  const link=(r,id)=>'<button data-route="'+r.i+'" data-node="'+esc(id)+'">'+esc(symbol(id))+'</button>';
  const rows=[...d3.group(pool,r=>JSON.stringify([r.s,r.dr])).values()].map(rs=>{
-  const r=rs[0],ch=r.chain,direct=r.s===r.t,vaeBonf=r.rows[0]?.[6];
-  const targets=rs.map(q=>link(q,q.t===q.s?q.path[1]:q.path[2])).join(", ");
+  const r=rs[0],ch=r.chain,vaeBonf=r.rows[0]?.[6];
+  const targets=targetCell(rs,r=>r.s===r.t,q=>link(q,q.t===q.s?q.path[1]:q.path[2]));
   const ev=ch?shortEv(ch[5]):"",comp=ch?ch[2]:"",dbs=ch?ch[6].replaceAll("OpenTargets","Open Targets"):"";
-  return '<tr><td>'+link(r,r.path[1])+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+'</td><td><div class="chain-target-cell">'+routeTag(direct)+'<span>'+targets+'</span></div>'+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+'</td><td>'+link(r,uid("d",r.dr))+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+'</td><td class="num-col">'+(Number.isFinite(vaeBonf)?esc(chartP(vaeBonf)):"—")+'</td></tr>';
+  return '<tr><td>'+link(r,r.path[1])+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+'</td><td>'+targets+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+'</td><td>'+link(r,uid("d",r.dr))+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+'</td><td class="num-col">'+(Number.isFinite(vaeBonf)?esc(chartP(vaeBonf)):"—")+'</td></tr>';
  }).join("");
  return '<div class="chainlist" role="region" tabindex="0" aria-label="'+esc(c)+' candidate chains"><table><thead><tr><th>Seed protein</th><th>Drug target &amp; route</th><th>Candidate drug</th><th class="num-col" title="Bonferroni-adjusted VAE in silico perturbation P value">VAE <i>P</i></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
 }
@@ -104,12 +110,12 @@ function chainEvidence(id,c){
  const k=id[0],g=symbol(id);if(k==="c")return "";
  const rel=currentPool.filter(r=>r.c===c&&(r.s===g||r.t===g||r.dr===g));
  if(!rel.length)return "";
- const groups=[...d3.group(rel,r=>JSON.stringify([r.s,r.dr])).values()].slice(0,6);
+ const groups=[...d3.group(rel,r=>JSON.stringify([r.s,r.dr,r.s===r.t])).values()];
  const items=groups.map(rs=>{
   const r=rs[0],ch=r.chain,direct=r.s===r.t,vaeRaw=r.rows[0]?.[5],vaeBonf=r.rows[0]?.[6];
   const targets=rs.map(q=>btn(q.s===q.t?q.path[1]:q.path[2])).join(", ");
   const meta=[];
-  if(Number.isFinite(vaeBonf))meta.push('<span><b>VAE perturbation:</b> Bonf. <i>P</i> = '+esc(chartP(vaeBonf))+(Number.isFinite(vaeRaw)?' (raw '+esc(chartP(vaeRaw))+')':'')+'</span>');
+  if(Number.isFinite(vaeBonf))meta.push('<span><b>VAE perturbation:</b> Bonf. <i>P</i> '+(vaeBonf===0?'':'= ')+esc(chartP(vaeBonf))+(Number.isFinite(vaeRaw)?' (raw '+esc(chartP(vaeRaw))+')':'')+'</span>');
   if(ch?.[5])meta.push('<span><b>Prioritization:</b> '+esc(shortEv(ch[5]))+'</span>');
   if(ch?.[6])meta.push('<span><b>Target DB:</b> '+esc(ch[6].replaceAll("OpenTargets","Open Targets"))+'</span>');
   if(ch?.[2])meta.push('<span><b>Comparator:</b> '+esc(ch[2])+'</span>');
@@ -170,7 +176,7 @@ function sizeEvidence(){
   const key=[viewW,viewH,font.toFixed(2),w.toFixed(1)].join(":");if(el.dataset.geometry===key)return;
   el.dataset.geometry=key;el.style.setProperty("--chart-height",h+"px");el.style.setProperty("--chart-text",Math.min(12,font*viewW/w)+"px");
   const tr=trialRows[+el.dataset.row];
-  el.innerHTML=kind==="tissue"?boxes(vis.tissue[c][g],viewW,viewH):forest(kind==="plasma"?plasmaRows(c,g):[["IPTW",tr.slice(2,6),RED],["Indication-adjusted",tr.slice(6,10),BLUE]],viewW,viewH,kind==="drug"?"HR (95% CI)":"Estimate (95% CI)");
+  el.innerHTML=kind==="tissue"?boxes(vis.tissue[c][g],viewW,viewH):forest(kind==="plasma"?plasmaRows(c,g):[["PSM",tr.slice(2,6),RED],["Indication-adjusted",tr.slice(6,10),BLUE]],viewW,viewH,kind==="drug"?"HR (95% CI)":"Estimate (95% CI)");
  })
 }
 const chartResize=new ResizeObserver(sizeEvidence);
@@ -232,7 +238,7 @@ function search(){const q=$("search").value.toLowerCase().trim();if(!q){searchSt
 function save(type){let rows;if(type==="routes")rows=[["Disease","Seed protein","Mapped target","Drug","Route","VAE perturbation P","VAE Bonferroni P","Orthogonal evidence","Target databases","Active comparator","Final candidate"],...recordSet.map(r=>[r.c,r.s,r.t,r.dr,r.s===r.t?"Direct":"PPI-expanded",r.rows[0]?.[5]??"",r.rows[0]?.[6]??"",r.chain?.[5]??"",r.chain?.[6]??"",r.chain?.[2]??"",r.candidate?"Yes":"No"])];
  else if(type==="links"){const seen=new Set(),out=[];function add(c,a,b,score){const key=JSON.stringify([c,a,b]);if(!seen.has(key)){seen.add(key);out.push([c,symbol(a),role(a[0]),symbol(b),role(b[0]),score])}}for(const r of recordSet)r.path.slice(1).forEach((b,i)=>add(r.c,r.path[i],b,indices.get(r.c).edges.get(edgeKey(r.path[i],b))?.score));for(const e of extra)add(e.c||state.c,e.a,e.b,e.score);rows=[["Disease","Source","Role","Target","Role","STRING combined score"],...out]}
  else if(type==="models"){const protein=state.hub&&state.id[0]!=="d"?symbol(state.id):null;rows=[["Disease","Protein","Model","Estimate","Lower","Upper","P","BH FDR"]];for(const c of protein?entityNetwork(state.id).contexts:state.id?[state.c]:cancers)for(const g of protein?[protein]:Object.keys(db[c].cox)){const v=db[c].cox[g],a=aft[c]?.[g];if(eligible(v))rows.push([c,g,"Cox M3",...v.slice(0,5)]);if(a?.[8]==="converged"&&eligible(a))rows.push([c,g,"AFT M3",...a.slice(0,5)])}}
- else rows=[["Disease","Drug","Comparator","IPTW HR","Lower","Upper","P","Indication-adjusted HR","Lower","Upper","P","Drug N","Drug events","Comparator N","Comparator events","Max SMD"],...(state.hub||!state.id?cancers:[state.c]).flatMap(c=>db[c].trials.filter(t=>significantTrial(t)&&(state.id?.[0]!=="d"||t[0]===symbol(state.id))).map(t=>[c,...t]))];
+ else rows=[["Disease","Drug","Comparator","PSM HR","Lower","Upper","P","Indication-adjusted HR","Lower","Upper","P","Drug matches","Drug events","Comparator matches","Comparator events","Max absolute SMD","Drug users","Comparator users"],...(state.hub||!state.id?cancers:[state.c]).flatMap(c=>db[c].trials.filter(t=>significantTrial(t)&&(state.id?.[0]!=="d"||t[0]===symbol(state.id))).map(t=>[c,...t]))];
  const u=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="PROPEL_"+type+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),500)
 }
 const overviewButton=document.createElement("button");overviewButton.id="networkHome";overviewButton.hidden=true;overviewButton.innerHTML=icon("network")+"Full network";overviewButton.title="Return to the full network";document.querySelector(".diseasepick").before(overviewButton);

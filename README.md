@@ -8,7 +8,7 @@ Interactive web atlas for **PROPEL-Cancer** (*PROspective Proteomic Evidence Lin
 - **6,369 concordant protein-cancer associations** (2,622 dual-FDR < 0.05), with LightGBM risk discrimination, SHAP importance rankings, reverse-time trajectories, and accelerated failure-time (AFT) models
 - **1,385 prioritized associations** corroborated by independent patient plasma cohorts (U-CAN / Human Protein Atlas Disease Blood Atlas) or germline genetics (UKB-PPP *cis*-pQTL Mendelian randomization and Bayesian colocalization in FinnGen R12)
 - **2,358 jointly supported drug-protein records** combining cancer-specific variational autoencoder (VAE) *in silico* drug perturbation responses with STRING v12.0 interactions and curated target databases (Open Targets, ChEMBL, DrugBank, TTD)
-- **52 prioritized candidate cancer-protein-drug chains** (50 persisting after baseline indication adjustment) across 3,467 active-comparator contrasts in UK Biobank
+- **114 prioritized candidate cancer-protein-drug chains** connecting 7 cancer types to 45 candidate drugs (supported by 92 qualifying 1:1 propensity-score-matched active-comparator comparisons, with 95 chains retaining support after baseline indication adjustment)
 
 ## Repository Structure
 
@@ -24,7 +24,7 @@ Interactive web atlas for **PROPEL-Cancer** (*PROspective Proteomic Evidence Lin
     |-- pages/          # Page partials (header, home, overview, evidence-atlas, about)
     |-- styles/         # Stylesheets (site.css, overview.css, atlas.css)
     |-- scripts/        # Interactive D3 visualizations & network explorer
-    |-- assets/         # Logo, icons, Inter font, study workflow diagram, and 31 compound SVGs
+    |-- assets/         # Logo, icons, Inter font, study workflow diagram, and compound SVGs
     |-- vendor/         # D3.js v7
     `-- data/           # Per-cancer atlas, overview, and AFT JSON datasets + web-bundle.js
 ```
@@ -43,4 +43,4 @@ Interactive web atlas for **PROPEL-Cancer** (*PROspective Proteomic Evidence Lin
 This repository includes a preconfigured [`vercel.json`](vercel.json):
 - **Build Command**: `npm run build`
 - **Output Directory**: `.`
-- Static assets under `/src/assets/`, `/src/vendor/`, and `/src/data/` are served with `Cache-Control: public, max-age=31536000, immutable`.
+- Static assets under `/src/assets/`, `/src/vendor/`, and `/src/data/` are served with `Cache-Control: public, max-age=31536000, immutable` and automatic content-hash query strings (`?v=<sha256>`).

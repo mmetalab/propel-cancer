@@ -44,6 +44,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = assemble;
   if (require.main === module) {
     const fs = require("node:fs/promises"), path = require("node:path");
+    const version = data => require("node:crypto").createHash("sha256").update(data).digest("hex").slice(0,12);
     const readSrc = name => fs.readFile(path.join(__dirname, "src", name));
     (async () => {
       // 1. Always build the self-contained single-file archive (PROPEL_Cancer.html)
@@ -68,10 +69,13 @@ if (typeof module !== "undefined" && module.exports) {
         "};\n";
       await fs.writeFile(path.join(__dirname, "src", "data", "web-bundle.js"), bundleJs);
 
+      // Vercel caches these static paths as immutable across site updates.
+      const workflow = "assets/study-design.png";
+      webHtml = webHtml.replace("src/" + workflow, "src/" + workflow + "?v=" + version(await readSrc(workflow)));
       const d3Text = await fs.readFile(path.join(__dirname, "src", "vendor", "d3.v7.min.js"), "utf-8");
       webHtml = webHtml.replace(
         "<script>" + d3Text + "</script>",
-        '<script src="src/data/web-bundle.js"></script><script src="src/vendor/d3.v7.min.js"></script>'
+        '<script src="src/data/web-bundle.js?v=' + version(bundleJs) + '"></script><script src="src/vendor/d3.v7.min.js"></script>'
       );
       await fs.writeFile(path.join(__dirname, "index.html"), webHtml);
     })().catch(e => { console.error(e.message); process.exitCode = 1; });

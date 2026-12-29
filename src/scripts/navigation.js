@@ -48,28 +48,29 @@ const ptNames={
   chains:["Candidate chains","Filter by cancer, protein, target, drug or comparator"],
   drugs:["Candidate drugs","Filter by drug name"]
 };
+const matchedEstimate=t=>t[2].toFixed(2)+" ("+t[3].toFixed(2)+"–"+t[4].toFixed(2)+")";
 const ptData={
   cancers:cancers,
   proteins:[...new Set(cancers.flatMap(c=>Object.keys(db[c].cox)))].sort(),
   chains:cancers.flatMap(c=>db[c].chains.map(([seed,drug,comp,rtype,targets,ev,dbs])=>{
-    const direct=rtype.startsWith("Original");
+    const direct=rtype.includes("Original"),ppi=rtype.includes("PPI");
     const mRow=db[c].mapping.find(m=>m[0]===seed&&m[3]===drug);
     const comps=comp.split("; ").map(s=>s.trim());
     const tRows=db[c].trials.filter(t=>t[0]===drug&&comps.includes(t[1])).sort((a,b)=>a[5]-b[5]);
     const tr=tRows[0];
-    return {c,seed,drug,comp,direct,routeLabel:direct?"Direct":"PPI-expanded",targets:targets.split("; "),ev:shortEv(ev),dbs:dbs.replaceAll("OpenTargets","Open Targets"),vaeP:mRow?.[6],hr:tr?tr[2].toFixed(2)+" ("+tr[3].toFixed(2)+"–"+tr[4].toFixed(2)+")":"—"};
+    return {c,seed,drug,comp:tRows.map(t=>t[1]).join("; "),direct,ppi,routeLabel:(direct?"Direct ":"")+rtype,targets:targets.split("; "),ev:shortEv(ev),dbs:dbs.replaceAll("OpenTargets","Open Targets"),vaeP:mRow?.[6],hr:tr?matchedEstimate(tr):"—",allHR:tRows.map(t=>t[1]+": "+matchedEstimate(t)).join("\n")};
   })),
   drugs:[...new Set(cancers.flatMap(c=>db[c].chains.map(row=>row[1])))].sort()
 };
 let ptGroup,ptIndex=0,ptChainScope="all";
+function inChainScope(row,key){
+  if(key==="direct"||key==="ppi")return row[key];
+  return key==="all"||row.c===key;
+}
 const ptChainFilters=[
-  ["all","All (52)"],
-  ["direct","Direct target (6)"],
-  ["ppi","PPI-expanded (46)"],
-  ["Lung cancer","Lung (34)"],
-  ["Pancreatic cancer","Pancreatic (6)"],
-  ["Ovarian cancer","Ovarian (4)"]
-];
+  ["all","All"],["direct","Direct target"],["ppi","PPI-expanded"],
+  ["Lung cancer","Lung"],["Pancreatic cancer","Pancreatic"],["Ovarian cancer","Ovarian"]
+].map(([key,label])=>[key,label+" ("+ptData.chains.filter(row=>inChainScope(row,key)).length+")"]);
 function renderChainPills(){
   const box=$("pt-chain-filters");
   if(!box)return;
@@ -112,11 +113,7 @@ function ptList(index){
   const term=$("pt-filter").value.trim().toLowerCase();
   const chains=ptGroup==="chains",limit=chains?10:32;
   const matches=ptData[ptGroup].filter(row=>{
-    if(chains){
-      if(ptChainScope==="direct"&&!row.direct)return false;
-      if(ptChainScope==="ppi"&&row.direct)return false;
-      if(ptChainScope!=="all"&&ptChainScope!=="direct"&&ptChainScope!=="ppi"&&row.c!==ptChainScope)return false;
-    }
+    if(chains&&!inChainScope(row,ptChainScope))return false;
     return !term||(chains?[row.c,row.seed,row.drug,row.comp,row.routeLabel,row.ev,row.dbs,...row.targets]:[row]).some(x=>x.toLowerCase().includes(term));
   });
   ptIndex=Math.max(0,Math.min(index,Math.ceil(matches.length/limit)-1));
@@ -124,9 +121,9 @@ function ptList(index){
   const list=$("pt-entries");
   if(!matches.length)list.innerHTML='<p role="status">No matching records for &ldquo;'+esc(term)+'&rdquo;.</p>';
   else if(chains){
-    list.innerHTML='<table class="pt-chains"><thead><tr><th>Cancer type</th><th>Seed protein</th><th>Drug target &amp; route</th><th>Candidate drug &amp; comparator</th><th class="num-col" title="Bonferroni-adjusted VAE in silico perturbation P value">VAE Bonf. <i>P</i></th><th class="num-col" title="Inverse probability of treatment weighted Cox hazard ratio (95% CI)">IPTW HR (95% CI)</th></tr></thead><tbody>'+rows.map(({c,seed,drug,comp,direct,targets,ev,dbs,vaeP,hr})=>{
-      const targetLinks=targets.map(t=>ptEntity((t===seed?"s:":"x:")+t,c)).join(", ");
-      return "<tr><td>"+ptEntity("c:"+c,c)+"</td><td>"+ptEntity("s:"+seed,c)+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+"</td><td><div class=\"chain-target-cell\">"+routeTag(direct)+"<span>"+targetLinks+"</span></div>"+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+"</td><td>"+ptEntity("d:"+drug,c)+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+"</td><td class=\"num-col\">"+(Number.isFinite(vaeP)?esc(chartP(vaeP)):"—")+"</td><td class=\"num-col\">"+esc(hr)+"</td></tr>";
+    list.innerHTML='<table class="pt-chains"><thead><tr><th>Cancer type</th><th>Seed protein</th><th>Drug target &amp; route</th><th>Candidate drug &amp; comparator</th><th class="num-col" title="Bonferroni-adjusted VAE in silico perturbation P value">VAE Bonf. <i>P</i></th><th class="num-col" title="Matched Cox HR for the first listed comparator (95% CI)">PSM HR (95% CI)</th></tr></thead><tbody>'+rows.map(({c,seed,drug,comp,targets,ev,dbs,vaeP,hr,allHR})=>{
+      const targetLinks=targetCell(targets,t=>t===seed,t=>ptEntity((t===seed?"s:":"x:")+t,c));
+      return "<tr><td>"+ptEntity("c:"+c,c)+"</td><td>"+ptEntity("s:"+seed,c)+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+"</td><td>"+targetLinks+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+"</td><td>"+ptEntity("d:"+drug,c)+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+"</td><td class=\"num-col\">"+(Number.isFinite(vaeP)?esc(chartP(vaeP)):"—")+"</td><td class=\"num-col\" title=\""+esc(allHR)+"\">"+esc(hr)+"</td></tr>";
     }).join("")+"</tbody></table>";
   }else{
     list.innerHTML='<div class="pt-grid">'+rows.map(name=>{

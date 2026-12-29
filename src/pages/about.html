@@ -1,7 +1,7 @@
   <section class="pt-page pt-wrap pt-inner" id="pt-about" aria-labelledby="pt-about-title" hidden>
     <div class="pt-pagehead">
       <h1 id="pt-about-title">About PROPEL Cancer</h1>
-      <p>PROPEL-Cancer (PROspective Proteomic Evidence Linking cancer risk to therapeutic discovery) integrates prospective plasma proteomics, EHR-linked population-based drug perturbation, protein interaction networks and active-comparator analyses in UK Biobank. The atlas spans 2,920 plasma proteins and 16 cancer types across 42,614 participants, prioritizing 52 candidate chains connecting 7 cancer types to 31 drugs.</p>
+      <p>PROPEL-Cancer (PROspective Proteomic Evidence Linking cancer risk to therapeutic discovery) integrates prospective plasma proteomics, EHR-linked population-based drug perturbation, protein interaction networks and active-comparator analyses in UK Biobank. The atlas spans 2,920 plasma proteins and 16 cancer types across 42,614 participants, prioritizing 114 candidate chains connecting 7 cancer types to 45 drugs.</p>
     </div>
     <div class="pt-doc-layout">
       <nav aria-label="About topics" class="pt-topics"><a data-topic="sources" href="#page=about&amp;topic=sources">Data sources</a><a data-topic="prediction" href="#page=about&amp;topic=prediction">Prediction and trajectories</a>
@@ -32,9 +32,9 @@
           <h2>Cancer&ndash;protein&ndash;drug chains</h2>
           <p>A candidate chain links a cancer type to a drug through an externally or genetically supported seed protein. Candidate pairs must show both a Bonferroni-significant <i>in silico</i> drug perturbation response in the cancer-specific VAE model and a curated direct or STRING PPI-expanded pharmacological target annotation, followed by protective association in active-comparator UK Biobank evaluation.</p>
           <ol class="pt-steps">
-            <li><a href="#focus=c%3ALung+cancer&amp;c=Lung+cancer"><svg aria-hidden="true" class="pt-icon"><use href="#i-disease"/></svg> Lung cancer</a><p>The lung cancer network includes 34 prioritized candidate chains. Select a protein or drug in the network or table to inspect its prediagnostic association, VAE perturbation <i>P</i> value, target database provenance and active-comparator results.</p></li>
+            <li><a href="#focus=c%3ALung+cancer&amp;c=Lung+cancer"><svg aria-hidden="true" class="pt-icon"><use href="#i-disease"/></svg> Lung cancer</a><p>The lung cancer network includes 49 prioritized candidate chains. Select a protein or drug in the network or table to inspect its prediagnostic association, VAE perturbation <i>P</i> value, target database provenance and active-comparator results.</p></li>
             <li><a href="#focus=s%3APARP1&amp;c=Lung+cancer&amp;scope=entity"><svg aria-hidden="true" class="pt-icon"><use href="#i-protein"/></svg> PARP1</a><p>The PARP1 profile shows prospective plasma associations with lung cancer risk and time to diagnosis, external plasma support, CPTAC tissue abundance across lung cancer subtypes and direct target linkage to theophylline.</p></li>
-            <li><a href="#focus=d%3ATheophylline&amp;c=Lung+cancer&amp;scope=entity"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg> Theophylline</a><p>PARP1 is a directly mapped target of theophylline supported by VAE population perturbation (Bonferroni <i>P</i> = 1.86 &times; 10<sup>&minus;14</sup>). The lung cancer active-comparator analysis reports IPTW and indication-adjusted hazard ratios, 95% confidence intervals and event counts.</p></li>
+            <li><a href="#focus=d%3ATheophylline&amp;c=Lung+cancer&amp;scope=entity"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg> Theophylline</a><p>PARP1 is a directly mapped target of theophylline supported by VAE population perturbation (Bonferroni <i>P</i> = 1.86 &times; 10<sup>&minus;14</sup>). For lung cancer, the matched Cox analysis compares theophylline with montelukast (HR 0.28, 95% CI 0.08&ndash;0.96).</p></li>
           </ol>
         </section>
         <section data-chapter="symbols" hidden>
@@ -68,11 +68,11 @@
             </div>
             <div>
               <dt><svg aria-hidden="true" class="pt-icon"><use href="#i-comparison"/></svg> Active-comparator design</dt>
-              <dd>Across 3,467 contrasts, each analysis compared participants reporting baseline use of the candidate drug with those reporting a clinically comparable active comparator. Participants reporting both or neither were excluded, and follow-up began six months (182.5 days) after baseline.</dd>
+              <dd>Comparators shared the study drug&rsquo;s ATC level 3 class or had a similar therapeutic purpose but a different primary mechanism. Participants reported baseline use of one drug in the pair, not both. Follow-up began six months (182.5 days) after baseline.</dd>
             </div>
             <div>
-              <dt><svg aria-hidden="true" class="pt-icon"><use href="#i-weights"/></svg> Propensity weighting &amp; HRs</dt>
-              <dd>Inverse probability of treatment weighting (IPTW) used stabilised weights truncated at the 1st and 99th percentiles, requiring propensity-score overlap and maximum absolute weighted standardised mean difference &lt; 0.10. Weighted Cox models with robust standard errors estimated IPTW HRs and indication-adjusted sensitivity HRs (prioritizing 52 candidate chains with IPTW HR &lt; 1 and <i>P</i> &lt; 0.05, of which 50 retained <i>P</i> &lt; 0.05 after indication adjustment).</dd>
+              <dt><svg aria-hidden="true" class="pt-icon"><use href="#i-weights"/></svg> Propensity matching &amp; HRs</dt>
+              <dd>Within common support, 1:1 nearest-neighbor propensity score matching (PSM) with replacement used a caliper of 0.30 SD of the logit score. Each group required at least 100 participants and five cases, with a maximum absolute standardized mean difference &lt; 0.15. Cox models used robust standard errors accounting for matched pairs and control reuse. At least one comparison with HR &lt; 1 and nominal <i>P</i> &lt; 0.05 supported each of 114 chains; 95 retained support after adjustment for baseline indications.</dd>
             </div>
           </dl>
         </section>

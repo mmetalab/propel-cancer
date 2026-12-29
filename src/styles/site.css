@@ -329,6 +329,6 @@ body:has(#pt-viewer[open]){overflow:hidden}
   .pt-chains td:before{display:block;font-weight:600;font-size:13px}
   .pt-chains td:nth-child(1):before{content:"Cancer type"}.pt-chains td:nth-child(2):before{content:"Seed protein"}
   .pt-chains td:nth-child(3):before{content:"Drug target & route"}.pt-chains td:nth-child(4):before{content:"Candidate drug"}
-  .pt-chains td:nth-child(5):before{content:"VAE Bonf. P"}.pt-chains td:nth-child(6):before{content:"IPTW HR (95% CI)"}
+  .pt-chains td:nth-child(5):before{content:"VAE Bonf. P"}.pt-chains td:nth-child(6):before{content:"PSM HR (95% CI)"}
 }
 @media(max-width:370px){.pt-nav a{font-size:13px}#pt-header{padding-inline:10px}.pt-tabs button{gap:6px;padding:6px;font-size:13px}.pt-tabs .pt-icon{width:22px;height:22px}.pt-actions{gap:10px}}

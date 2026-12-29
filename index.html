@@ -421,7 +421,7 @@ body:has(#pt-viewer[open]){overflow:hidden}
   .pt-chains td:before{display:block;font-weight:600;font-size:13px}
   .pt-chains td:nth-child(1):before{content:"Cancer type"}.pt-chains td:nth-child(2):before{content:"Seed protein"}
   .pt-chains td:nth-child(3):before{content:"Drug target & route"}.pt-chains td:nth-child(4):before{content:"Candidate drug"}
-  .pt-chains td:nth-child(5):before{content:"VAE Bonf. P"}.pt-chains td:nth-child(6):before{content:"IPTW HR (95% CI)"}
+  .pt-chains td:nth-child(5):before{content:"VAE Bonf. P"}.pt-chains td:nth-child(6):before{content:"PSM HR (95% CI)"}
 }
 @media(max-width:370px){.pt-nav a{font-size:13px}#pt-header{padding-inline:10px}.pt-tabs button{gap:6px;padding:6px;font-size:13px}.pt-tabs .pt-icon{width:22px;height:22px}.pt-actions{gap:10px}}
 /* Cancer overview */
@@ -660,14 +660,14 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
         <div><strong>6,369</strong><span>Concordant protein&ndash;cancer associations (2,622 dual-FDR)</span></div>
         <div><strong>1,385</strong><span>Externally or genetically supported associations</span></div>
         <div><strong>2,358</strong><span>VAE perturbation &amp; network-supported records</span></div>
-        <div><strong>3,467</strong><span>Active-comparator contrasts (50 indication-adjusted chains)</span></div>
+        <div><strong>92</strong><span>Active-comparator results (HR &lt; 1, nominal <i>P</i> &lt; 0.05)</span></div>
       </div>
       <div class="pt-catalog">
         <div class="pt-tabs" role="tablist" aria-label="Browse the atlas">
           <button role="tab" id="pt-tab-cancers" data-browse="cancers" aria-selected="true" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-disease"/></svg><span><b>16</b>Cancer types</span></button>
           <button role="tab" id="pt-tab-proteins" data-browse="proteins" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-protein"/></svg><span><b>2,920</b>Plasma proteins</span></button>
-          <button role="tab" id="pt-tab-chains" data-browse="chains" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-chains"/></svg><span><b>52</b>Candidate chains</span></button>
-          <button role="tab" id="pt-tab-drugs" data-browse="drugs" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg><span><b>31</b>Candidate drugs</span></button>
+          <button role="tab" id="pt-tab-chains" data-browse="chains" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-chains"/></svg><span><b>114</b>Candidate chains</span></button>
+          <button role="tab" id="pt-tab-drugs" data-browse="drugs" aria-selected="false" aria-controls="pt-directory"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg><span><b>45</b>Candidate drugs</span></button>
         </div>
         <section id="pt-directory" role="tabpanel" aria-labelledby="pt-tab-cancers">
           <div class="pt-directory-head">
@@ -695,7 +695,7 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
         </div>
         <div class="pt-study-layout">
           <button type="button" id="pt-figure" aria-haspopup="dialog" aria-label="Enlarge the study workflow" title="Enlarge study workflow">
-            <img id="pt-workflow" src="src/assets/study-design.png" width="2760" height="2183" alt="Study workflow from UK Biobank plasma proteomics through evidence prioritisation, population-based drug perturbation, protein networks and drug mapping to active-comparator analyses.">
+            <img id="pt-workflow" src="src/assets/study-design.png?v=b6a7b9369822" width="2760" height="2183" alt="Study workflow from UK Biobank plasma proteomics through evidence prioritisation, population-based drug perturbation, protein networks and drug mapping to active-comparator analyses.">
           </button>
           <div class="pt-methods">
             <section>
@@ -712,7 +712,7 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
             </section>
             <section>
               <h3>4. Target-trial active-comparator evaluation</h3>
-              <p>Across 3,467 active-comparator contrasts in UK Biobank follow-up (six-month lag, propensity-score overlap, stabilized IPTW with max weighted SMD&nbsp;&lt;&nbsp;0.10 and baseline indication adjustment), systematic evaluation prioritized 52 candidate cancer&ndash;protein&ndash;drug chains across 7 cancers (50 persisting after indication adjustment).</p>
+              <p>After a six-month lag, we compared drug users with active-comparator users using 1:1 nearest-neighbor propensity score matching with replacement and Cox regression. The 92 qualifying comparisons supported 114 cancer&ndash;protein&ndash;drug chains across seven cancers, of which 95 retained support after adjustment for treatment indications.</p>
             </section>
           </div>
         </div>
@@ -769,7 +769,7 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
   <section class="pt-page pt-wrap pt-inner" id="pt-about" aria-labelledby="pt-about-title" hidden>
     <div class="pt-pagehead">
       <h1 id="pt-about-title">About PROPEL Cancer</h1>
-      <p>PROPEL-Cancer (PROspective Proteomic Evidence Linking cancer risk to therapeutic discovery) integrates prospective plasma proteomics, EHR-linked population-based drug perturbation, protein interaction networks and active-comparator analyses in UK Biobank. The atlas spans 2,920 plasma proteins and 16 cancer types across 42,614 participants, prioritizing 52 candidate chains connecting 7 cancer types to 31 drugs.</p>
+      <p>PROPEL-Cancer (PROspective Proteomic Evidence Linking cancer risk to therapeutic discovery) integrates prospective plasma proteomics, EHR-linked population-based drug perturbation, protein interaction networks and active-comparator analyses in UK Biobank. The atlas spans 2,920 plasma proteins and 16 cancer types across 42,614 participants, prioritizing 114 candidate chains connecting 7 cancer types to 45 drugs.</p>
     </div>
     <div class="pt-doc-layout">
       <nav aria-label="About topics" class="pt-topics"><a data-topic="sources" href="#page=about&amp;topic=sources">Data sources</a><a data-topic="prediction" href="#page=about&amp;topic=prediction">Prediction and trajectories</a>
@@ -800,9 +800,9 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
           <h2>Cancer&ndash;protein&ndash;drug chains</h2>
           <p>A candidate chain links a cancer type to a drug through an externally or genetically supported seed protein. Candidate pairs must show both a Bonferroni-significant <i>in silico</i> drug perturbation response in the cancer-specific VAE model and a curated direct or STRING PPI-expanded pharmacological target annotation, followed by protective association in active-comparator UK Biobank evaluation.</p>
           <ol class="pt-steps">
-            <li><a href="#focus=c%3ALung+cancer&amp;c=Lung+cancer"><svg aria-hidden="true" class="pt-icon"><use href="#i-disease"/></svg> Lung cancer</a><p>The lung cancer network includes 34 prioritized candidate chains. Select a protein or drug in the network or table to inspect its prediagnostic association, VAE perturbation <i>P</i> value, target database provenance and active-comparator results.</p></li>
+            <li><a href="#focus=c%3ALung+cancer&amp;c=Lung+cancer"><svg aria-hidden="true" class="pt-icon"><use href="#i-disease"/></svg> Lung cancer</a><p>The lung cancer network includes 49 prioritized candidate chains. Select a protein or drug in the network or table to inspect its prediagnostic association, VAE perturbation <i>P</i> value, target database provenance and active-comparator results.</p></li>
             <li><a href="#focus=s%3APARP1&amp;c=Lung+cancer&amp;scope=entity"><svg aria-hidden="true" class="pt-icon"><use href="#i-protein"/></svg> PARP1</a><p>The PARP1 profile shows prospective plasma associations with lung cancer risk and time to diagnosis, external plasma support, CPTAC tissue abundance across lung cancer subtypes and direct target linkage to theophylline.</p></li>
-            <li><a href="#focus=d%3ATheophylline&amp;c=Lung+cancer&amp;scope=entity"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg> Theophylline</a><p>PARP1 is a directly mapped target of theophylline supported by VAE population perturbation (Bonferroni <i>P</i> = 1.86 &times; 10<sup>&minus;14</sup>). The lung cancer active-comparator analysis reports IPTW and indication-adjusted hazard ratios, 95% confidence intervals and event counts.</p></li>
+            <li><a href="#focus=d%3ATheophylline&amp;c=Lung+cancer&amp;scope=entity"><svg aria-hidden="true" class="pt-icon"><use href="#i-drug"/></svg> Theophylline</a><p>PARP1 is a directly mapped target of theophylline supported by VAE population perturbation (Bonferroni <i>P</i> = 1.86 &times; 10<sup>&minus;14</sup>). For lung cancer, the matched Cox analysis compares theophylline with montelukast (HR 0.28, 95% CI 0.08&ndash;0.96).</p></li>
           </ol>
         </section>
         <section data-chapter="symbols" hidden>
@@ -836,11 +836,11 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
             </div>
             <div>
               <dt><svg aria-hidden="true" class="pt-icon"><use href="#i-comparison"/></svg> Active-comparator design</dt>
-              <dd>Across 3,467 contrasts, each analysis compared participants reporting baseline use of the candidate drug with those reporting a clinically comparable active comparator. Participants reporting both or neither were excluded, and follow-up began six months (182.5 days) after baseline.</dd>
+              <dd>Comparators shared the study drug&rsquo;s ATC level 3 class or had a similar therapeutic purpose but a different primary mechanism. Participants reported baseline use of one drug in the pair, not both. Follow-up began six months (182.5 days) after baseline.</dd>
             </div>
             <div>
-              <dt><svg aria-hidden="true" class="pt-icon"><use href="#i-weights"/></svg> Propensity weighting &amp; HRs</dt>
-              <dd>Inverse probability of treatment weighting (IPTW) used stabilised weights truncated at the 1st and 99th percentiles, requiring propensity-score overlap and maximum absolute weighted standardised mean difference &lt; 0.10. Weighted Cox models with robust standard errors estimated IPTW HRs and indication-adjusted sensitivity HRs (prioritizing 52 candidate chains with IPTW HR &lt; 1 and <i>P</i> &lt; 0.05, of which 50 retained <i>P</i> &lt; 0.05 after indication adjustment).</dd>
+              <dt><svg aria-hidden="true" class="pt-icon"><use href="#i-weights"/></svg> Propensity matching &amp; HRs</dt>
+              <dd>Within common support, 1:1 nearest-neighbor propensity score matching (PSM) with replacement used a caliper of 0.30 SD of the logit score. Each group required at least 100 participants and five cases, with a maximum absolute standardized mean difference &lt; 0.15. Cox models used robust standard errors accounting for matched pairs and control reuse. At least one comparison with HR &lt; 1 and nominal <i>P</i> &lt; 0.05 supported each of 114 chains; 95 retained support after adjustment for baseline indications.</dd>
             </div>
           </dl>
         </section>
@@ -862,7 +862,7 @@ body[data-page=overview] #pt-header{padding-inline:max(2.8vw,13px,calc((100% - 1
 <div class="netfoot"><div class="legend"><span><svg class="pict c" aria-hidden="true"><use href="#i-disease"/></svg>Cancer type</span><span><svg class="pict s" aria-hidden="true"><use href="#i-protein"/></svg>Seed protein</span><span><svg class="pict x" aria-hidden="true"><use href="#i-ppi"/></svg>PPI partner</span><span><svg class="pict d" aria-hidden="true"><use href="#i-drug"/></svg>Drug</span><span><i class="ppikey"></i>STRING</span></div><div class="zoom"><button id="repack" class="icon" aria-label="Auto-arrange network" title="Auto-arrange network"><svg><use href="#i-arrange"/></svg></button><button id="minus" class="icon" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button><button id="plus" class="icon" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button><button id="fit" class="icon" aria-label="Fit network" title="Fit network"><svg><use href="#i-maximize"/></svg></button></div></div>
 </section><section id="inspector" aria-label="Study results"><div id="panelDivider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Network width" aria-controls="plot inspector" title="Drag to resize · Double-click to reset"></div><div class="result-body"><div id="detail"></div><section id="lower"></section></div></section></div>
 <div id="mapDivider" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Network and results height" aria-controls="plot inspector literature" title="Drag to resize · Double-click to reset"></div><section id="literature" aria-label="Related literature"></section></main>
-<script src="src/data/web-bundle.js"></script><script src="src/vendor/d3.v7.min.js"></script><script>const symbol=id=>id.slice(2), uid=(k,g)=>k+":"+g, edgeKey=(a,b)=>JSON.stringify([a,b]);
+<script src="src/data/web-bundle.js?v=fcb40c01ba7d"></script><script src="src/vendor/d3.v7.min.js"></script><script>const symbol=id=>id.slice(2), uid=(k,g)=>k+":"+g, edgeKey=(a,b)=>JSON.stringify([a,b]);
 function makeIndex(name,data){
  const nodes=new Map(),edges=new Map(),adj=new Map(),routes=[],root=uid("c",name);
  function node(id){if(!nodes.has(id)){nodes.set(id,{id,k:id[0],name:symbol(id)});adj.set(id,[])}return id}
@@ -953,8 +953,8 @@ function boxes(sets,w=452,h=196){
  return svg(w,h,b,"CPTAC tissue protein abundance");
 }
 function events(r){
- const groups=[[r[0],r[10],r[11]],[r[1],r[12],r[13]]].filter(([,N,e])=>N>0&&Number.isFinite(e));
- return groups.length?'<div class="trial-counts"><span>Cancer events / participants</span><dl>'+groups.map(([n,N,e])=>'<div><dt>'+esc(n)+'</dt><dd>'+num(e)+' / '+num(N)+' ('+(100*e/N).toFixed(1)+'%)</dd></div>').join("")+'</dl></div>':""
+ const groups=[[r[0],r[10],r[11],r[15]],[r[1],r[12],r[13],r[16]]].filter(([,N,e])=>N>0&&Number.isFinite(e));
+ return groups.length?'<div class="trial-counts"><span>Cases / matches</span><dl>'+groups.map(([n,N,e,users])=>'<div><dt>'+esc(n)+'</dt><dd>'+num(e)+' / '+num(N)+' ('+num(users)+' users)</dd></div>').join("")+'</dl></div>':""
 }
 </script><script>const color={c:"#913d82",s:"#246bb0",p:"#246bb0",x:"#168274",d:"#ba6218"};
 const role=k=>({c:"Cancer type",s:"Seed protein",x:"PPI partner",d:"Drug",p:"Measured protein"}[k]);
@@ -1297,13 +1297,19 @@ const drugClasses=new Map(Object.entries({
 const sourceLink=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
 const shortEv=ev=>!ev?"":ev.includes("Dual")?"Dual (plasma + genetic)":ev.includes("Genetic")?"Genetic (MR/coloc)":"External plasma";
 const routeTag=direct=>'<span class="pt-badge '+(direct?"direct":"ppi")+'">'+(direct?"Direct":"PPI")+'</span>';
+function targetCell(rows,isDirect,link){
+ return [true,false].map(direct=>{
+  const links=rows.filter(row=>isDirect(row)===direct).map(link);
+  return links.length?'<div class="chain-target-cell">'+routeTag(direct)+'<span>'+links.join(", ")+'</span></div>':"";
+ }).join("");
+}
 function profile(id,c){
  const g=symbol(id),k=id[0];if(k==="c")return "";
  if(k==="d"){
   const v=vis.compounds[g]||{},p=profiles.drugs[g]||{},links=[];
   if(/^CHEMBL\d+$/.test(v.chembl))links.push(sourceLink("https://www.ebi.ac.uk/chembl/explore/compound/"+v.chembl,v.chembl));
   if(/^DB\d+$/.test(v.drugbank))links.push(sourceLink("https://go.drugbank.com/drugs/"+v.drugbank,v.drugbank));
-  return '<section class="entity-profile drug-profile" aria-label="Drug profile"><div><p class="profile-name">'+esc(drugClasses.get(g)||p.name||g)+'</p><p class="profile-note">'+esc(p.note)+'</p><div class="profile-meta">'+links.join("")+'</div>'+
+  return '<section class="entity-profile drug-profile" aria-label="Drug profile"><div><p class="profile-name">'+esc(drugClasses.get(g)||p.category||p.name||g)+'</p><p class="profile-note">'+esc(p.note)+'</p><div class="profile-meta">'+links.join("")+'</div>'+
    (p.smiles?'<dl class="smiles"><dt>SMILES</dt><dd><code>'+esc(p.smiles)+'</code></dd></dl>':'')+'</div>'+
    (v.svg?'<img class="compound-drawing" alt="'+esc(g)+' molecular structure" src="'+esc(v.svg)+'">':'')+'</section>'
  }
@@ -1353,21 +1359,21 @@ function paired(id){if(!id||!["s","x","p"].includes(id[0]))return [];const resul
 function cover(){return atlasStart()}
 function tissue(c,g){const sets=vis.tissue[c]?.[g];return sets?.length?scientific("Tissue protein abundance",'<div class="evidence-plot" data-plot="tissue"></div>','<a target="_blank" rel="noopener" href="'+esc(sets[0].src)+'">CPTAC</a>'):""}
 function plasmaRows(c,g){const rows=[],a=aft[c]?.[g],co=db[c]?.cox[g];if(eligible(co))rows.push(["Cox HR",co,RED]);if(a?.[8]==="converged"&&eligible(a))rows.push(["AFT TR",a,BLUE]);return rows}
-const significantTrial=t=>eligible(t.slice(2,6))&&Number.isFinite(t[5])&&t[5]>=0&&t[5]<.05;
+const significantTrial=t=>eligible(t.slice(2,6))&&t[2]<1&&Number.isFinite(t[5])&&t[5]>=0&&t[5]<.05;
 function drawDrug(c,name){
  const list=(state.hub?cancers:[c]).flatMap(c=>(db[c]?.trials||[]).filter(t=>t[0]===name&&significantTrial(t)).map(t=>({c,t})))
   .sort((a,b)=>a.c.localeCompare(b.c)||a.t[1].localeCompare(b.t[1]));
  trialRows=list.map(x=>x.t);if(!list.length)return "";
- return '<div class="clinical-head">Active-comparator analyses <span>IPTW &middot; nominal P &lt; 0.05</span></div><div class="clinical-list" '+(list.length>1?'data-scroll tabindex="0" role="region" aria-label="Active-comparator analyses with nominal IPTW P below 0.05"':'')+'>'+list.map(({c,t:tr},i)=>'<section class="drug-result" data-cancer="'+esc(c)+'" data-comparator="'+esc(tr[1])+'" aria-label="'+esc(c+": "+name+" vs "+tr[1])+'">'+title(c+" · "+name+" vs "+tr[1])+'<div class="evidence-plot drug-forest" data-plot="drug" data-row="'+i+'"></div>'+events(tr)+'</section>').join("")+'</div>'
+ return '<div class="clinical-head">Active-comparator analyses <span>PSM &middot; nominal P &lt; 0.05</span></div><div class="clinical-list" '+(list.length>1?'data-scroll tabindex="0" role="region" aria-label="Active-comparator analyses with nominal PSM P below 0.05"':'')+'>'+list.map(({c,t:tr},i)=>'<section class="drug-result" data-cancer="'+esc(c)+'" data-comparator="'+esc(tr[1])+'" aria-label="'+esc(c+": "+name+" vs "+tr[1])+'">'+title(c+" · "+name+" vs "+tr[1])+'<div class="evidence-plot drug-forest" data-plot="drug" data-row="'+i+'"></div>'+events(tr)+'</section>').join("")+'</div>'
 }
 function diseaseResults(c,pool){
  if(!pool.length)return (extra.length?scientific("Proteins in the network",'<div class="dirlist">'+extra.map(e=>btn(e.b)).join("")+'</div>'):"")+rankedLinks(c);
  const link=(r,id)=>'<button data-route="'+r.i+'" data-node="'+esc(id)+'">'+esc(symbol(id))+'</button>';
  const rows=[...d3.group(pool,r=>JSON.stringify([r.s,r.dr])).values()].map(rs=>{
-  const r=rs[0],ch=r.chain,direct=r.s===r.t,vaeBonf=r.rows[0]?.[6];
-  const targets=rs.map(q=>link(q,q.t===q.s?q.path[1]:q.path[2])).join(", ");
+  const r=rs[0],ch=r.chain,vaeBonf=r.rows[0]?.[6];
+  const targets=targetCell(rs,r=>r.s===r.t,q=>link(q,q.t===q.s?q.path[1]:q.path[2]));
   const ev=ch?shortEv(ch[5]):"",comp=ch?ch[2]:"",dbs=ch?ch[6].replaceAll("OpenTargets","Open Targets"):"";
-  return '<tr><td>'+link(r,r.path[1])+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+'</td><td><div class="chain-target-cell">'+routeTag(direct)+'<span>'+targets+'</span></div>'+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+'</td><td>'+link(r,uid("d",r.dr))+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+'</td><td class="num-col">'+(Number.isFinite(vaeBonf)?esc(chartP(vaeBonf)):"—")+'</td></tr>';
+  return '<tr><td>'+link(r,r.path[1])+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+'</td><td>'+targets+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+'</td><td>'+link(r,uid("d",r.dr))+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+'</td><td class="num-col">'+(Number.isFinite(vaeBonf)?esc(chartP(vaeBonf)):"—")+'</td></tr>';
  }).join("");
  return '<div class="chainlist" role="region" tabindex="0" aria-label="'+esc(c)+' candidate chains"><table><thead><tr><th>Seed protein</th><th>Drug target &amp; route</th><th>Candidate drug</th><th class="num-col" title="Bonferroni-adjusted VAE in silico perturbation P value">VAE <i>P</i></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
 }
@@ -1375,12 +1381,12 @@ function chainEvidence(id,c){
  const k=id[0],g=symbol(id);if(k==="c")return "";
  const rel=currentPool.filter(r=>r.c===c&&(r.s===g||r.t===g||r.dr===g));
  if(!rel.length)return "";
- const groups=[...d3.group(rel,r=>JSON.stringify([r.s,r.dr])).values()].slice(0,6);
+ const groups=[...d3.group(rel,r=>JSON.stringify([r.s,r.dr,r.s===r.t])).values()];
  const items=groups.map(rs=>{
   const r=rs[0],ch=r.chain,direct=r.s===r.t,vaeRaw=r.rows[0]?.[5],vaeBonf=r.rows[0]?.[6];
   const targets=rs.map(q=>btn(q.s===q.t?q.path[1]:q.path[2])).join(", ");
   const meta=[];
-  if(Number.isFinite(vaeBonf))meta.push('<span><b>VAE perturbation:</b> Bonf. <i>P</i> = '+esc(chartP(vaeBonf))+(Number.isFinite(vaeRaw)?' (raw '+esc(chartP(vaeRaw))+')':'')+'</span>');
+  if(Number.isFinite(vaeBonf))meta.push('<span><b>VAE perturbation:</b> Bonf. <i>P</i> '+(vaeBonf===0?'':'= ')+esc(chartP(vaeBonf))+(Number.isFinite(vaeRaw)?' (raw '+esc(chartP(vaeRaw))+')':'')+'</span>');
   if(ch?.[5])meta.push('<span><b>Prioritization:</b> '+esc(shortEv(ch[5]))+'</span>');
   if(ch?.[6])meta.push('<span><b>Target DB:</b> '+esc(ch[6].replaceAll("OpenTargets","Open Targets"))+'</span>');
   if(ch?.[2])meta.push('<span><b>Comparator:</b> '+esc(ch[2])+'</span>');
@@ -1441,7 +1447,7 @@ function sizeEvidence(){
   const key=[viewW,viewH,font.toFixed(2),w.toFixed(1)].join(":");if(el.dataset.geometry===key)return;
   el.dataset.geometry=key;el.style.setProperty("--chart-height",h+"px");el.style.setProperty("--chart-text",Math.min(12,font*viewW/w)+"px");
   const tr=trialRows[+el.dataset.row];
-  el.innerHTML=kind==="tissue"?boxes(vis.tissue[c][g],viewW,viewH):forest(kind==="plasma"?plasmaRows(c,g):[["IPTW",tr.slice(2,6),RED],["Indication-adjusted",tr.slice(6,10),BLUE]],viewW,viewH,kind==="drug"?"HR (95% CI)":"Estimate (95% CI)");
+  el.innerHTML=kind==="tissue"?boxes(vis.tissue[c][g],viewW,viewH):forest(kind==="plasma"?plasmaRows(c,g):[["PSM",tr.slice(2,6),RED],["Indication-adjusted",tr.slice(6,10),BLUE]],viewW,viewH,kind==="drug"?"HR (95% CI)":"Estimate (95% CI)");
  })
 }
 const chartResize=new ResizeObserver(sizeEvidence);
@@ -1503,7 +1509,7 @@ function search(){const q=$("search").value.toLowerCase().trim();if(!q){searchSt
 function save(type){let rows;if(type==="routes")rows=[["Disease","Seed protein","Mapped target","Drug","Route","VAE perturbation P","VAE Bonferroni P","Orthogonal evidence","Target databases","Active comparator","Final candidate"],...recordSet.map(r=>[r.c,r.s,r.t,r.dr,r.s===r.t?"Direct":"PPI-expanded",r.rows[0]?.[5]??"",r.rows[0]?.[6]??"",r.chain?.[5]??"",r.chain?.[6]??"",r.chain?.[2]??"",r.candidate?"Yes":"No"])];
  else if(type==="links"){const seen=new Set(),out=[];function add(c,a,b,score){const key=JSON.stringify([c,a,b]);if(!seen.has(key)){seen.add(key);out.push([c,symbol(a),role(a[0]),symbol(b),role(b[0]),score])}}for(const r of recordSet)r.path.slice(1).forEach((b,i)=>add(r.c,r.path[i],b,indices.get(r.c).edges.get(edgeKey(r.path[i],b))?.score));for(const e of extra)add(e.c||state.c,e.a,e.b,e.score);rows=[["Disease","Source","Role","Target","Role","STRING combined score"],...out]}
  else if(type==="models"){const protein=state.hub&&state.id[0]!=="d"?symbol(state.id):null;rows=[["Disease","Protein","Model","Estimate","Lower","Upper","P","BH FDR"]];for(const c of protein?entityNetwork(state.id).contexts:state.id?[state.c]:cancers)for(const g of protein?[protein]:Object.keys(db[c].cox)){const v=db[c].cox[g],a=aft[c]?.[g];if(eligible(v))rows.push([c,g,"Cox M3",...v.slice(0,5)]);if(a?.[8]==="converged"&&eligible(a))rows.push([c,g,"AFT M3",...a.slice(0,5)])}}
- else rows=[["Disease","Drug","Comparator","IPTW HR","Lower","Upper","P","Indication-adjusted HR","Lower","Upper","P","Drug N","Drug events","Comparator N","Comparator events","Max SMD"],...(state.hub||!state.id?cancers:[state.c]).flatMap(c=>db[c].trials.filter(t=>significantTrial(t)&&(state.id?.[0]!=="d"||t[0]===symbol(state.id))).map(t=>[c,...t]))];
+ else rows=[["Disease","Drug","Comparator","PSM HR","Lower","Upper","P","Indication-adjusted HR","Lower","Upper","P","Drug matches","Drug events","Comparator matches","Comparator events","Max absolute SMD","Drug users","Comparator users"],...(state.hub||!state.id?cancers:[state.c]).flatMap(c=>db[c].trials.filter(t=>significantTrial(t)&&(state.id?.[0]!=="d"||t[0]===symbol(state.id))).map(t=>[c,...t]))];
  const u=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="PROPEL_"+type+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),500)
 }
 const overviewButton=document.createElement("button");overviewButton.id="networkHome";overviewButton.hidden=true;overviewButton.innerHTML=icon("network")+"Full network";overviewButton.title="Return to the full network";document.querySelector(".diseasepick").before(overviewButton);
@@ -1610,28 +1616,29 @@ const ptNames={
   chains:["Candidate chains","Filter by cancer, protein, target, drug or comparator"],
   drugs:["Candidate drugs","Filter by drug name"]
 };
+const matchedEstimate=t=>t[2].toFixed(2)+" ("+t[3].toFixed(2)+"–"+t[4].toFixed(2)+")";
 const ptData={
   cancers:cancers,
   proteins:[...new Set(cancers.flatMap(c=>Object.keys(db[c].cox)))].sort(),
   chains:cancers.flatMap(c=>db[c].chains.map(([seed,drug,comp,rtype,targets,ev,dbs])=>{
-    const direct=rtype.startsWith("Original");
+    const direct=rtype.includes("Original"),ppi=rtype.includes("PPI");
     const mRow=db[c].mapping.find(m=>m[0]===seed&&m[3]===drug);
     const comps=comp.split("; ").map(s=>s.trim());
     const tRows=db[c].trials.filter(t=>t[0]===drug&&comps.includes(t[1])).sort((a,b)=>a[5]-b[5]);
     const tr=tRows[0];
-    return {c,seed,drug,comp,direct,routeLabel:direct?"Direct":"PPI-expanded",targets:targets.split("; "),ev:shortEv(ev),dbs:dbs.replaceAll("OpenTargets","Open Targets"),vaeP:mRow?.[6],hr:tr?tr[2].toFixed(2)+" ("+tr[3].toFixed(2)+"–"+tr[4].toFixed(2)+")":"—"};
+    return {c,seed,drug,comp:tRows.map(t=>t[1]).join("; "),direct,ppi,routeLabel:(direct?"Direct ":"")+rtype,targets:targets.split("; "),ev:shortEv(ev),dbs:dbs.replaceAll("OpenTargets","Open Targets"),vaeP:mRow?.[6],hr:tr?matchedEstimate(tr):"—",allHR:tRows.map(t=>t[1]+": "+matchedEstimate(t)).join("\n")};
   })),
   drugs:[...new Set(cancers.flatMap(c=>db[c].chains.map(row=>row[1])))].sort()
 };
 let ptGroup,ptIndex=0,ptChainScope="all";
+function inChainScope(row,key){
+  if(key==="direct"||key==="ppi")return row[key];
+  return key==="all"||row.c===key;
+}
 const ptChainFilters=[
-  ["all","All (52)"],
-  ["direct","Direct target (6)"],
-  ["ppi","PPI-expanded (46)"],
-  ["Lung cancer","Lung (34)"],
-  ["Pancreatic cancer","Pancreatic (6)"],
-  ["Ovarian cancer","Ovarian (4)"]
-];
+  ["all","All"],["direct","Direct target"],["ppi","PPI-expanded"],
+  ["Lung cancer","Lung"],["Pancreatic cancer","Pancreatic"],["Ovarian cancer","Ovarian"]
+].map(([key,label])=>[key,label+" ("+ptData.chains.filter(row=>inChainScope(row,key)).length+")"]);
 function renderChainPills(){
   const box=$("pt-chain-filters");
   if(!box)return;
@@ -1674,11 +1681,7 @@ function ptList(index){
   const term=$("pt-filter").value.trim().toLowerCase();
   const chains=ptGroup==="chains",limit=chains?10:32;
   const matches=ptData[ptGroup].filter(row=>{
-    if(chains){
-      if(ptChainScope==="direct"&&!row.direct)return false;
-      if(ptChainScope==="ppi"&&row.direct)return false;
-      if(ptChainScope!=="all"&&ptChainScope!=="direct"&&ptChainScope!=="ppi"&&row.c!==ptChainScope)return false;
-    }
+    if(chains&&!inChainScope(row,ptChainScope))return false;
     return !term||(chains?[row.c,row.seed,row.drug,row.comp,row.routeLabel,row.ev,row.dbs,...row.targets]:[row]).some(x=>x.toLowerCase().includes(term));
   });
   ptIndex=Math.max(0,Math.min(index,Math.ceil(matches.length/limit)-1));
@@ -1686,9 +1689,9 @@ function ptList(index){
   const list=$("pt-entries");
   if(!matches.length)list.innerHTML='<p role="status">No matching records for &ldquo;'+esc(term)+'&rdquo;.</p>';
   else if(chains){
-    list.innerHTML='<table class="pt-chains"><thead><tr><th>Cancer type</th><th>Seed protein</th><th>Drug target &amp; route</th><th>Candidate drug &amp; comparator</th><th class="num-col" title="Bonferroni-adjusted VAE in silico perturbation P value">VAE Bonf. <i>P</i></th><th class="num-col" title="Inverse probability of treatment weighted Cox hazard ratio (95% CI)">IPTW HR (95% CI)</th></tr></thead><tbody>'+rows.map(({c,seed,drug,comp,direct,targets,ev,dbs,vaeP,hr})=>{
-      const targetLinks=targets.map(t=>ptEntity((t===seed?"s:":"x:")+t,c)).join(", ");
-      return "<tr><td>"+ptEntity("c:"+c,c)+"</td><td>"+ptEntity("s:"+seed,c)+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+"</td><td><div class=\"chain-target-cell\">"+routeTag(direct)+"<span>"+targetLinks+"</span></div>"+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+"</td><td>"+ptEntity("d:"+drug,c)+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+"</td><td class=\"num-col\">"+(Number.isFinite(vaeP)?esc(chartP(vaeP)):"—")+"</td><td class=\"num-col\">"+esc(hr)+"</td></tr>";
+    list.innerHTML='<table class="pt-chains"><thead><tr><th>Cancer type</th><th>Seed protein</th><th>Drug target &amp; route</th><th>Candidate drug &amp; comparator</th><th class="num-col" title="Bonferroni-adjusted VAE in silico perturbation P value">VAE Bonf. <i>P</i></th><th class="num-col" title="Matched Cox HR for the first listed comparator (95% CI)">PSM HR (95% CI)</th></tr></thead><tbody>'+rows.map(({c,seed,drug,comp,targets,ev,dbs,vaeP,hr,allHR})=>{
+      const targetLinks=targetCell(targets,t=>t===seed,t=>ptEntity((t===seed?"s:":"x:")+t,c));
+      return "<tr><td>"+ptEntity("c:"+c,c)+"</td><td>"+ptEntity("s:"+seed,c)+(ev?'<small class="chain-sub">'+esc(ev)+'</small>':'')+"</td><td>"+targetLinks+(dbs?'<small class="chain-sub">'+esc(dbs)+'</small>':'')+"</td><td>"+ptEntity("d:"+drug,c)+(comp?'<small class="chain-sub">vs '+esc(comp)+'</small>':'')+"</td><td class=\"num-col\">"+(Number.isFinite(vaeP)?esc(chartP(vaeP)):"—")+"</td><td class=\"num-col\" title=\""+esc(allHR)+"\">"+esc(hr)+"</td></tr>";
     }).join("")+"</tbody></table>";
   }else{
     list.innerHTML='<div class="pt-grid">'+rows.map(name=>{
